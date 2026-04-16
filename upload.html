@@ -1,0 +1,25 @@
+<div class="fade-in max-w-3xl mx-auto">
+    <h2 class="text-3xl font-bold text-slate-800 mb-2">Data Upload & Execution</h2>
+    <p class="text-slate-600 mb-8">Upload your CSV to trigger the MLOps pipeline and view real-time results below.</p>
+
+    <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
+        <div class="space-y-6">
+            <div class="flex items-center justify-center w-full">
+                <label for="datasetFile" class="flex flex-col items-center justify-center w-full h-48 border-2 border-slate-300 border-dashed rounded-lg cursor-pointer bg-slate-50 hover:bg-slate-100 transition">
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                        <span id="uploadIcon" class="text-4xl mb-3">📁</span>
+                        <p class="mb-2 text-sm text-slate-500 font-semibold" id="fileNameDisplay">Click to upload CSV</p>
+                    </div>
+                    <input id="datasetFile" type="file" accept=".csv" class="hidden" />
+                </label>
+            </div>
+
+            <button type="button" id="analyzeBtn" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition shadow-md">
+                Analyze Dataset
+            </button>
+        </div>
+
+        <div id="uploadStatus" class="mt-6 text-center font-bold"></div>
+        <div id="resultsArea" class="mt-4"></div>
+    </div>
+</div>

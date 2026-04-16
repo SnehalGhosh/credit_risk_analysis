@@ -1,0 +1,47 @@
+<div class="fade-in max-w-5xl mx-auto text-left">
+    <h2 class="text-3xl font-bold text-slate-800 mb-6">SMOTE & Mathematical Modeling</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <h4 class="font-bold text-slate-700 mb-4 text-center">Class Distribution (Original)</h4>
+            <div class="h-48"><canvas id="beforeSmoteChart"></canvas></div>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+            <h4 class="font-bold text-slate-700 mb-4 text-center">Class Distribution (After SMOTE)</h4>
+            <div class="h-48"><canvas id="afterSmoteChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mb-6">
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">1. Logistic Regression (Baseline)</h3>
+        <p class="text-slate-600 mb-4 text-sm">A linear model that estimates the probability of default by mapping continuous outputs to a value between 0 and 1 using the Sigmoid function.</p>
+        <div class="bg-slate-50 p-4 rounded-lg font-mono text-center text-slate-800 border border-slate-200 mb-2 shadow-inner">
+            P(y=1|X) = 1 / (1 + e<sup>-z</sup>)
+        </div>
+        <p class="text-xs text-slate-500 italic text-center">Where z = &beta;<sub>0</sub> + &beta;<sub>1</sub>x<sub>1</sub> + ... + &beta;<sub>n</sub>x<sub>n</sub></p>
+    </div>
+
+    <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mb-6">
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">2. Random Forest Classifier</h3>
+        <p class="text-slate-600 mb-4 text-sm">An ensemble learning method that constructs a multitude of decision trees at training time. It uses <i>Bagging</i> (Bootstrap Aggregating) to reduce variance and prevent overfitting. Node splits are determined by minimizing Gini Impurity or Entropy.</p>
+        <div class="bg-slate-50 p-4 rounded-lg font-mono text-center text-slate-800 border border-slate-200 mb-2 shadow-inner flex flex-col gap-2">
+            <span>Gini = 1 - &Sigma; (p<sub>i</sub>)<sup>2</sup></span>
+            <span>Entropy = - &Sigma; p<sub>i</sub> log<sub>2</sub>(p<sub>i</sub>)</span>
+        </div>
+        <p class="text-xs text-slate-500 italic text-center mt-2">Where p<sub>i</sub> is the probability of an item being classified into a particular class.</p>
+    </div>
+
+    <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm mb-8">
+        <h3 class="text-xl font-semibold text-slate-800 mb-2">3. XGBoost (Extreme Gradient Boosting)</h3>
+        <p class="text-slate-600 mb-4 text-sm">A highly efficient and scalable implementation of gradient boosting. It builds trees sequentially, where each new tree corrects the residual errors of the previous ones. It includes an explicit regularization term to penalize complexity.</p>
+        <div class="bg-slate-50 p-4 rounded-lg font-mono text-center text-slate-800 border border-slate-200 mb-2 shadow-inner">
+            Obj(&theta;) = &Sigma; L(y<sub>i</sub>, y&#770;<sub>i</sub>) + &Sigma; &Omega;(f<sub>k</sub>)
+        </div>
+        <p class="text-xs text-slate-500 italic text-center">Where L is the training loss (LogLoss) and &Omega; is the regularization term.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h4 class="font-bold text-slate-700 mb-4 text-center">Expected Model Performance Benchmark</h4>
+        <div class="h-64 w-full max-w-2xl mx-auto"><canvas id="aucChart"></canvas></div>
+    </div>
+</div>

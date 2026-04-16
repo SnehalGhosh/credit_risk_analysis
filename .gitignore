@@ -1,0 +1,21 @@
+# -----------------------------
+# 1. Python & Flask Junk Files
+# -----------------------------
+__pycache__/
+*.pyc
+venv/
+env/
+
+# -----------------------------
+# 2. Large Datasets & Uploads
+# -----------------------------
+# It is best practice NOT to upload raw datasets to GitHub
+*.csv
+uploads/
+
+# -----------------------------
+# 3. Editor & OS Hidden Files
+# -----------------------------
+.vscode/
+.DS_Store
+Thumbs.db

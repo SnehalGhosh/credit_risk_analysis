@@ -1,0 +1,38 @@
+<div class="fade-in max-w-4xl mx-auto text-left">
+    <h2 class="text-3xl font-bold text-slate-800 mb-6">System Architecture</h2>
+    <p class="text-slate-600 mb-8">This application utilizes a decoupled architecture, separating the JavaScript frontend from the heavy computational Python backend.</p>
+
+    <div class="space-y-4">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-start">
+            <div class="bg-blue-100 text-blue-700 font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">1</div>
+            <div>
+                <h4 class="text-lg font-bold text-slate-800">Data Ingestion & "Sledgehammer" Cleaning</h4>
+                <p class="text-slate-600 mt-1 text-sm leading-relaxed">The Flask backend receives the CSV and engages an auto-cleaning script. It automatically detects the binary target variable, maps text like "Yes/No" to integers, imputes missing numerical data with the median, and drops high-cardinality text columns (like IDs and Names).</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-start">
+            <div class="bg-blue-100 text-blue-700 font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">2</div>
+            <div>
+                <h4 class="text-lg font-bold text-slate-800">Feature Engineering (One-Hot Encoding)</h4>
+                <p class="text-slate-600 mt-1 text-sm leading-relaxed">All remaining categorical variables are transformed into a machine-readable format using Dummy Variables (One-Hot Encoding). The entire dataframe is then strictly cast to 64-bit floats.</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-start">
+            <div class="bg-blue-100 text-blue-700 font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">3</div>
+            <div>
+                <h4 class="text-lg font-bold text-slate-800">Algorithmic Training</h4>
+                <p class="text-slate-600 mt-1 text-sm leading-relaxed">The data is split 80/20 for training and testing. The training set is passed through SMOTE to balance the classes. Three distinct classification models (Logistic Regression, Random Forest, XGBoost) are trained simultaneously.</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-start">
+            <div class="bg-blue-100 text-blue-700 font-bold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 mr-4">4</div>
+            <div>
+                <h4 class="text-lg font-bold text-slate-800">JSON Payload Delivery</h4>
+                <p class="text-slate-600 mt-1 text-sm leading-relaxed">The backend compiles the EDA correlations, accuracy, recall, and ROC-AUC scores into a structured JSON response and sends it back to the client via a RESTful HTTP 200 POST request for rendering.</p>
+            </div>
+        </div>
+    </div>
+</div>

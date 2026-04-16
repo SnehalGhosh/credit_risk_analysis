@@ -1,0 +1,44 @@
+<div class="fade-in max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+        <h2 class="text-4xl font-extrabold text-slate-800 tracking-tight mb-3">Model Explainability</h2>
+        <p class="text-lg text-slate-500">Decoding the "Black Box" of Machine Learning</p>
+    </div>
+
+    <div class="bg-white p-10 rounded-2xl border border-slate-200 shadow-xl space-y-8">
+        
+        <div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center">
+                <span class="bg-blue-100 text-blue-600 p-2 rounded-lg mr-3 text-xl">💡</span>
+                Why use SHAP?
+            </h3>
+            <p class="text-slate-700 text-base leading-relaxed bg-slate-50 p-5 rounded-xl border border-slate-100">
+                Advanced machine learning models like XGBoost and Random Forest achieve incredibly high accuracy, but they operate as complex "Black Boxes." In financial sectors like credit risk, regulators and stakeholders demand to know <em>why</em> an applicant was denied or approved.<br><br>
+                <strong>SHAP (SHapley Additive exPlanations)</strong> solves this. Based on cooperative game theory, it calculates the exact mathematical contribution of every single feature (e.g., age, income, loan amount) to the final prediction, ensuring total transparency.
+            </p>
+        </div>
+
+        <hr class="border-slate-100">
+
+        <div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center">
+                <span class="bg-emerald-100 text-emerald-600 p-2 rounded-lg mr-3 text-xl">📊</span>
+                How to read the SHAP Summary Plot
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2">1. The Y-Axis (Importance)</h4>
+                    <p class="text-sm text-slate-600">Features are ordered top-to-bottom by their overall impact. The variables at the top of the chart are the primary drivers of the AI's decision.</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2">2. The X-Axis (Direction)</h4>
+                    <p class="text-sm text-slate-600">Shows the SHAP value. Dots on the right (positive) push the model toward predicting High Risk (Default). Dots on the left push toward Low Risk.</p>
+                </div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-800 mb-2">3. The Color (Magnitude)</h4>
+                    <p class="text-sm text-slate-600">Represents the actual value of the applicant's data. Red means the value was high (e.g., high debt), Blue means the value was low.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
